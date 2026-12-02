@@ -36,7 +36,7 @@ function App() {
     if (attempted) {
       const nextError = validateTemperature(next, unit)
       setError(nextError)
-      if (nextError) setResults(null)
+      setResults(null)
     }
   }
 
@@ -46,7 +46,7 @@ function App() {
     if (attempted) {
       const nextError = validateTemperature(temperature, next)
       setError(nextError)
-      if (nextError) setResults(null)
+      setResults(null)
     }
   }
 

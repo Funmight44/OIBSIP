@@ -6,6 +6,11 @@ export function validateTemperature(rawValue, unit) {
 
   const value = Number(rawValue)
   if (!Number.isFinite(value)) return 'Please enter a valid numeric temperature.'
-  if (value < UNITS[unit].absoluteZero) return 'Temperature cannot be below absolute zero.'
+  if (value < UNITS[unit].absoluteZero) {
+    const absoluteZero = unit === 'kelvin'
+      ? '0 K'
+      : `${UNITS[unit].absoluteZero}${UNITS[unit].symbol}`
+    return `Temperature cannot be below absolute zero (${absoluteZero}). Please enter a valid temperature.`
+  }
   return ''
 }
